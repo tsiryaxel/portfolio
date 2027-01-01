@@ -54,7 +54,7 @@ footer,
   justify-content: space-between;
 }
 header {
-  height: 92px;
+  height: 80px;
   border-bottom: 1px solid var(--line);
 }
 a {
@@ -113,7 +113,7 @@ svg {
   display: grid;
   grid-template-columns: 48% 52%;
   align-items: center;
-  padding: 78px 0 84px;
+  padding: clamp(32px, 5vh, 62px) 0;
 }
 .city {
   width: 100%;
@@ -138,8 +138,8 @@ h3 {
   letter-spacing: -0.05em;
 }
 h1 {
-  font-size: clamp(48px, 6.1vw, 82px);
-  margin: 21px 0 24px;
+  font-size: clamp(48px, 5.7vw, 76px);
+  margin: 14px 0 18px;
 }
 em {
   font:
@@ -157,7 +157,7 @@ p {
   max-width: 26em;
 }
 .links {
-  margin-top: 30px;
+  margin-top: 22px;
   flex-wrap: wrap;
   gap: 26px;
 }
@@ -217,7 +217,7 @@ summary {
   align-items: center;
   grid-template-columns: 46px 29% 1fr 22px;
   gap: 20px;
-  padding: 22px 0;
+  padding: 17px 0;
 }
 summary::-webkit-details-marker {
   display: none;
@@ -346,12 +346,27 @@ footer {
     font-size: 16px;
   }
 }
+#experiences {
+  padding-top: 32px;
+}
+.section-head {
+  margin-bottom: 18px;
+}
+nav a,
+.contact,
+.brand,
+.links a,
+button,
+footer a {
+  display: inline-flex;
+  min-height: 44px;
+  align-items: center;
+}
 @media (max-width: 850px) {
   header {
     height: auto;
     flex-wrap: wrap;
-    padding: 18px 0;
-    row-gap: 20px;
+    padding: 8px 0;
   }
   nav {
     width: 100%;
@@ -359,16 +374,18 @@ footer {
     justify-content: space-between;
   }
   .hero {
-    display: block;
-    padding: 44px 0 32px;
+    grid-template-columns: 56% 44%;
+    padding: 32px 0;
+  }
+  .hero .links {
+    gap: 14px;
+    font-size: 14px;
+  }
+  .primary {
+    padding: 11px 14px;
   }
   h1 {
-    font-size: clamp(40px, 11.8vw, 75px);
-  }
-  .city {
-    display: block;
-    max-width: 490px;
-    margin: 32px auto 0;
+    font-size: 7vw;
   }
   .profile {
     display: block;
@@ -376,7 +393,6 @@ footer {
   #parcours {
     margin-top: 48px;
   }
-  .section-head,
   #contact {
     align-items: start;
     flex-direction: column;
@@ -403,6 +419,29 @@ footer {
     margin: 0 0 26px 56px;
   }
 }
+@media (max-width: 740px) {
+  .hero {
+    display: block;
+  }
+  .city {
+    display: none;
+  }
+  #contact::after {
+    content: "";
+    background: url(tana.svg) no-repeat center / contain;
+    width: min(100%, 380px);
+    aspect-ratio: 520 / 330;
+    align-self: center;
+  }
+  h1 {
+    font-size: clamp(40px, 12vw, 64px);
+  }
+  .section-head {
+    align-items: start;
+    flex-direction: column;
+    gap: 12px;
+  }
+}
 @media (max-width: 540px) {
   .brand {
     font-size: 15px;
@@ -423,7 +462,8 @@ footer {
   footer {
     font-size: 13px;
   }
-  .links {
+  .hero .links {
+    font-size: 13px;
     gap: 15px;
   }
   .primary {
@@ -445,7 +485,7 @@ footer {
   #experiences,
   .profile,
   #contact {
-    padding: 36px 0;
+    padding: 26px 0;
   }
   .projects details > div {
     margin-left: 0;
