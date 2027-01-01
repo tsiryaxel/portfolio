@@ -1,5 +1,5 @@
 const filters = document.querySelector(".filters");
-const projects = document.querySelectorAll(".projects details");
+const projects = document.querySelectorAll(".projects article");
 filters.hidden = false;
 filters.addEventListener("click", (event) => {
   const selected = event.target.closest("button");

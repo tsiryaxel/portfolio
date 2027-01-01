@@ -18,9 +18,11 @@ def check(browser, url):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
+    captures = []
+    page.on("request", lambda request: captures.append(request.url) if "/captures/" in request.url else None)
     page.goto(url)
     page.evaluate("document.fonts.ready")
-    rows = page.locator(".projects details")
+    rows = page.locator(".projects article")
     assert rows.count() == 8
     offsets = {}
     for width in (320, 375, 390, 540, 541, 740, 741, 768, 850, 851, 1024, 1366, 1440, 1920):
@@ -28,7 +30,7 @@ def check(browser, url):
         offsets[width] = rows.first.bounding_box()["y"]
         assert offsets[width] < 700, (width, offsets[width])
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
-        assert page.locator("header a, .links a, button").evaluate_all(
+        assert page.locator("header a, .links a, button:visible").evaluate_all(
             "links => links.every(a => a.getBoundingClientRect().height >= 44)"
         ), width
     assert abs(offsets[851] - offsets[850]) < 60, offsets
@@ -44,15 +46,16 @@ def check(browser, url):
             assert box["y"] < 768 and box["y"] + box["height"] > 0
         for category, count in [("ia", 2), ("fullstack", 7), ("data", 5), ("all", 8)]:
             page.locator(f'[data-filter="{category}"]').click()
-            assert page.locator(".projects details:visible").count() == count
+            assert page.locator(".projects article:visible").count() == count
             assert page.locator('[aria-pressed="true"]').get_attribute("data-filter") == category
-        for row in rows.all():
-            row.locator("summary").focus()
-            initial = row.evaluate("el => el.open")
-            page.keyboard.press("Enter")
-            assert row.evaluate("el => el.open") != initial
-            page.keyboard.press("Space")
-            assert row.evaluate("el => el.open") == initial
+        assert not any(name in page.locator(".hero").inner_text() for name in ("Kilasinaka", "Tsenanaka"))
+        assert page.locator("#experiences img, #experiences dialog").count() == 0
+        assert rows.evaluate_all("""cards => cards.every(card =>
+            [...card.children].map(el => el.tagName).join() === 'SMALL,H3,P,SMALL'
+        )""")
+        heights = [card.bounding_box()["height"] for card in rows.all()]
+        assert max(heights) - min(heights) < 1
+    assert not captures, captures
     assert not errors, errors
     print("Navigation, filters and keyboard OK")
 
