@@ -1,17 +1,15 @@
-# Portfolio – Tsiry ANDRIAMAHAFALY
+# Portfolio de Tsiry Andriamahafaly
 
-Site web personnel présentant mon profil, mes expériences et mes compétences en tant que **Développeur Full-Stack**.
+Site statique en français présentant cinq projets, les compétences techniques, le parcours et les coordonnées de Tsiry.
 
-## Technologies
-HTML5 · CSS3 · JavaScript · Tailwind CSS · Font Awesome
+## Lancement local
 
-## Description
-- Site statique (single page)
-- Responsive (desktop / mobile)
-- Animations légères
-- Navigation par onglets
+Depuis la racine du dépôt, exécuter `python3 -m http.server 8000` puis ouvrir http://localhost:8000.
 
-## Lancement
-```bash
-# ouvrir simplement
-index.html
+Aucune compilation ni dépendance externe au chargement. Pour le déploiement, servir les fichiers à la racine en conservant le dossier `fonts/`.
+
+- `index.html` contient les textes, les liens et les fiches de projets.
+- `style.css` gère la mise en page et les adaptations mobiles.
+- `main.js` gère le menu, les motifs SVG et le nœud animé sur Canvas. L’animation respecte la préférence de réduction des mouvements.
+- `mark.svg` contient le monogramme TA.
+- La police variable Manrope provient de Fontsource. Sa licence OFL est disponible dans `fonts/LICENSE`.
