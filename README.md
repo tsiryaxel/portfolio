@@ -1,15 +1,7 @@
 # Portfolio de Tsiry Andriamahafaly
 
-Site statique en français présentant six projets filtrables, les compétences en développement full-stack, data et IA, le parcours professionnel et les coordonnées de Tsiry.
+Site statique en français. Pour le consulter localement, lancer `python3 -m http.server 8000` puis ouvrir http://localhost:8000.
 
-## Lancement local
+Le contenu et les pictogrammes sont dans `index.html`. Le menu mobile et les filtres utilisent `main.js`. Sans JavaScript, les six projets et leurs détails restent accessibles. Les styles sont dans `style.css`.
 
-Depuis la racine du dépôt, exécuter `python3 -m http.server 8000` puis ouvrir http://localhost:8000.
-
-Aucune compilation ni dépendance externe au chargement. Pour le déploiement, servir les fichiers à la racine en conservant le dossier `fonts/`.
-
-- `index.html` contient les textes, les liens et les fiches de projets.
-- `style.css` gère la mise en page et les adaptations mobiles.
-- `main.js` gère le menu, les filtres de projets, les illustrations SVG et le nœud animé sur Canvas. L’animation respecte la préférence de réduction des mouvements.
-- `mark.svg` contient le monogramme TA.
-- La police variable Manrope provient de Fontsource. Sa licence OFL est disponible dans `fonts/LICENSE`.
+Conserver `mark.svg`, l’illustration originale générée d’Antananarivo et le dossier `fonts/` à la racine du site. Manrope et Instrument Serif sont hébergées localement sous licence OFL. Les licences sont incluses dans `fonts/`.
