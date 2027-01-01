@@ -18,6 +18,8 @@ def check(browser, url):
     errors = []
     page.on("pageerror", lambda error: errors.append(str(error)))
     page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
+    captures = []
+    page.on("request", lambda request: captures.append(request.url) if "/captures/" in request.url else None)
     page.goto(url)
     page.evaluate("document.fonts.ready")
     rows = page.locator(".projects article")
@@ -59,6 +61,15 @@ def check(browser, url):
             page.keyboard.press("Escape")
             assert not dialog.is_visible()
             assert preview.evaluate("el => el === document.activeElement")
+        assert page.locator("#experiences img, #experiences dialog").count() == 0
+        assert rows.evaluate_all("""cards => cards.every(card => {
+            const children = [...card.children];
+            if (children[0]?.matches('.preview')) children.shift();
+            return children.map(el => el.tagName).join() === 'SMALL,H3,P,SMALL';
+        })""")
+        heights = [card.bounding_box()["height"] for card in rows.all()]
+        assert max(heights) - min(heights) < 1
+    assert not captures, captures
     assert not errors, errors
     print("Navigation, filters and keyboard OK")
 

@@ -8,4 +8,4 @@ Les filtres utilisent `main.js`. Sans JavaScript, la navigation et les fiches re
 
 L’illustration d’Antananarivo se trouve dans `tana.svg` et le monogramme dans `mark.svg`. Les polices Manrope et Instrument Serif sont hébergées localement avec leurs licences OFL dans `fonts/`.
 
-Les captures de [Kilasinaka](https://kilasinaka.mg/) et de [Tsenanaka](https://tsenanaka.mg/) montrent les pages d’accueil publiques dans Chromium à 1280 × 800. Les fichiers WebP dans `captures/` sont statiques. Le compte à rebours visible sur Tsenanaka correspond au moment de la capture.
+Les huit projets sont présentés par ordre alphabétique de titre, avec le nom, la mission et les technologies utilisées. Les captures de [Kilasinaka](https://kilasinaka.mg/) et de [Tsenanaka](https://tsenanaka.mg/) montrent les pages d’accueil publiques dans Chromium à 1280 × 800. Les fichiers WebP dans `captures/` sont statiques. Le compte à rebours visible sur Tsenanaka correspond au moment de la capture.
