@@ -20,7 +20,7 @@ def check(browser, url):
     page.on("response", lambda r: errors.append(r.url) if r.status >= 400 else None)
     page.goto(url)
     page.evaluate("document.fonts.ready")
-    rows = page.locator(".projects details")
+    rows = page.locator(".projects article")
     assert rows.count() == 8
     offsets = {}
     for width in (320, 375, 390, 540, 541, 740, 741, 768, 850, 851, 1024, 1366, 1440, 1920):
@@ -28,7 +28,7 @@ def check(browser, url):
         offsets[width] = rows.first.bounding_box()["y"]
         assert offsets[width] < 700, (width, offsets[width])
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth"), width
-        assert page.locator("header a, .links a, button").evaluate_all(
+        assert page.locator("header a, .links a, button:visible").evaluate_all(
             "links => links.every(a => a.getBoundingClientRect().height >= 44)"
         ), width
     assert abs(offsets[851] - offsets[850]) < 60, offsets
@@ -44,15 +44,21 @@ def check(browser, url):
             assert box["y"] < 768 and box["y"] + box["height"] > 0
         for category, count in [("ia", 2), ("fullstack", 7), ("data", 5), ("all", 8)]:
             page.locator(f'[data-filter="{category}"]').click()
-            assert page.locator(".projects details:visible").count() == count
+            assert page.locator(".projects article:visible").count() == count
             assert page.locator('[aria-pressed="true"]').get_attribute("data-filter") == category
-        for row in rows.all():
-            row.locator("summary").focus()
-            initial = row.evaluate("el => el.open")
+        assert not any(name in page.locator(".hero").inner_text() for name in ("Kilasinaka", "Tsenanaka"))
+        previews = page.locator(".preview")
+        assert previews.count() == 2
+        for preview in previews.all():
+            preview.focus()
             page.keyboard.press("Enter")
-            assert row.evaluate("el => el.open") != initial
-            page.keyboard.press("Space")
-            assert row.evaluate("el => el.open") == initial
+            dialog = page.locator("dialog")
+            assert dialog.is_visible()
+            assert dialog.locator("img").get_attribute("src").endswith(preview.get_attribute("href"))
+            assert dialog.locator("img").evaluate("img => img.decode().then(() => img.naturalWidth === 1280)")
+            page.keyboard.press("Escape")
+            assert not dialog.is_visible()
+            assert preview.evaluate("el => el === document.activeElement")
     assert not errors, errors
     print("Navigation, filters and keyboard OK")
 
