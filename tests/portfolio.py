@@ -49,24 +49,10 @@ def check(browser, url):
             assert page.locator(".projects article:visible").count() == count
             assert page.locator('[aria-pressed="true"]').get_attribute("data-filter") == category
         assert not any(name in page.locator(".hero").inner_text() for name in ("Kilasinaka", "Tsenanaka"))
-        previews = page.locator(".preview")
-        assert previews.count() == 2
-        for preview in previews.all():
-            preview.focus()
-            page.keyboard.press("Enter")
-            dialog = page.locator("dialog")
-            assert dialog.is_visible()
-            assert dialog.locator("img").get_attribute("src").endswith(preview.get_attribute("href"))
-            assert dialog.locator("img").evaluate("img => img.decode().then(() => img.naturalWidth === 1280)")
-            page.keyboard.press("Escape")
-            assert not dialog.is_visible()
-            assert preview.evaluate("el => el === document.activeElement")
         assert page.locator("#experiences img, #experiences dialog").count() == 0
-        assert rows.evaluate_all("""cards => cards.every(card => {
-            const children = [...card.children];
-            if (children[0]?.matches('.preview')) children.shift();
-            return children.map(el => el.tagName).join() === 'SMALL,H3,P,SMALL';
-        })""")
+        assert rows.evaluate_all("""cards => cards.every(card =>
+            [...card.children].map(el => el.tagName).join() === 'SMALL,H3,P,SMALL'
+        )""")
         heights = [card.bounding_box()["height"] for card in rows.all()]
         assert max(heights) - min(heights) < 1
     assert not captures, captures
@@ -76,6 +62,7 @@ def check(browser, url):
 
 if __name__ == "__main__":
     root = Path(__file__).resolve().parents[1]
+    assert not any((root / "captures").glob("**/*.*")), "Captures de projets présentes"
     with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=str(root))) as server:
         Thread(target=server.serve_forever, daemon=True).start()
         with sync_playwright() as pw:

@@ -260,10 +260,6 @@ time {
 .projects article[hidden] {
   display: none;
 }
-.projects article:has(.preview) {
-  padding-top: 0;
-  border: 0;
-}
 .projects article > small:first-child {
   color: var(--accent);
   margin-bottom: 8px;
@@ -278,64 +274,6 @@ time {
 }
 .projects small:last-child {
   margin-top: auto;
-}
-.preview {
-  display: block;
-  position: relative;
-  cursor: zoom-in;
-  width: 100%;
-  margin-bottom: 20px;
-}
-.preview img {
-  display: block;
-  width: 100%;
-  height: auto;
-  border-radius: 12px;
-  border: 1px solid var(--line);
-}
-.preview svg {
-  position: absolute;
-  bottom: 6px;
-  left: 6px;
-  width: 30px;
-  padding: 6px;
-  background: white;
-  color: var(--ink);
-  border-radius: 50%;
-  box-shadow: 0 1px 8px #10213a20;
-}
-.preview:hover svg {
-  background: var(--accent);
-  color: white;
-}
-dialog {
-  padding: 0;
-  border: none;
-  border-radius: 12px;
-  width: min(96vw, 1280px);
-  max-width: 96vw;
-  color: var(--ink);
-}
-dialog::backdrop {
-  background: #0d1526cc;
-}
-dialog > div {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 5px 12px;
-  position: sticky;
-  top: 0;
-  background: white;
-}
-dialog img {
-  width: 100%;
-  display: block;
-  max-height: 80dvh;
-  object-fit: contain;
-}
-body:has(dialog[open]) {
-  overflow: hidden;
 }
 @media (max-width: 740px) {
   .projects {
