@@ -1,7 +1,9 @@
 # Portfolio de Tsiry Andriamahafaly
 
-Site statique en français. Pour le consulter localement, lancer `python3 -m http.server 8000` puis ouvrir http://localhost:8000.
+Depuis la racine du dépôt, lancer `python3 -m http.server 8000` puis ouvrir http://localhost:8000. Le site se déploie tel quel, sans compilation.
 
-Le contenu et les pictogrammes sont dans `index.html`. Le menu mobile et les filtres utilisent `main.js`. Sans JavaScript, les six projets et leurs détails restent accessibles. Les styles sont dans `style.css`.
+Les huit projets sont dans `index.html`. Chaque fiche utilise un élément HTML `details`. Pour ajouter un projet, reprendre une fiche et renseigner ses catégories dans `data-fields` avec les valeurs `fullstack`, `data` ou `ia`, séparées par des espaces.
 
-Conserver `mark.svg`, l’illustration originale générée d’Antananarivo et le dossier `fonts/` à la racine du site. Manrope et Instrument Serif sont hébergées localement sous licence OFL. Les licences sont incluses dans `fonts/`.
+Les filtres utilisent `main.js`. Sans JavaScript, la navigation et les fiches restent accessibles. La mise en page est dans `style.css`.
+
+L’illustration d’Antananarivo se trouve dans `tana.svg` et le monogramme dans `mark.svg`. Les polices Manrope et Instrument Serif sont hébergées localement avec leurs licences OFL dans `fonts/`.
