@@ -16,7 +16,7 @@ document.addEventListener("keydown", (event) => {
 });
 
 const filters = document.querySelector(".filters");
-const projects = document.querySelectorAll(".projects article");
+const projects = document.querySelectorAll(".projects details");
 filters.hidden = false;
 filters.addEventListener("click", (event) => {
   const selected = event.target.closest("button");
