@@ -6,6 +6,6 @@ Les huit projets sont dans `index.html`. Chaque fiche utilise un élément HTML 
 
 Les filtres utilisent `main.js`. Sans JavaScript, la navigation et les fiches restent accessibles. La mise en page est dans `style.css`.
 
-L’illustration d’Antananarivo se trouve dans `tana.svg` et le monogramme dans `mark.svg`. Les polices Manrope et Instrument Serif sont hébergées localement avec leurs licences OFL dans `fonts/`.
+L’illustration se trouve dans `illustration.svg` et le monogramme dans `mark.svg`. Les polices Manrope et Instrument Serif sont hébergées localement avec leurs licences OFL dans `fonts/`.
 
 Les huit projets sont présentés par ordre alphabétique de titre, avec le nom, la mission et les technologies utilisées.

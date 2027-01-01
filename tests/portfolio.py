@@ -62,6 +62,7 @@ def check(browser, url):
 
 if __name__ == "__main__":
     root = Path(__file__).resolve().parents[1]
+    assert not any((root / "captures").glob("**/*.*")), "Captures de projets présentes"
     with ThreadingHTTPServer(("127.0.0.1", 0), partial(Handler, directory=str(root))) as server:
         Thread(target=server.serve_forever, daemon=True).start()
         with sync_playwright() as pw:

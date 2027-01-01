@@ -39,7 +39,6 @@ nav,
 .contact,
 .links,
 .links a,
-.location,
 .section-head,
 .filters:not([hidden]),
 #contact,
@@ -100,8 +99,7 @@ svg {
   height: 14px;
 }
 .contact,
-.links a,
-.location {
+.links a {
   gap: 8px;
 }
 .contact {
@@ -118,16 +116,6 @@ svg {
 .city {
   width: 100%;
   height: auto;
-}
-.location {
-  font-size: 14px;
-  color: var(--accent);
-  font-weight: 700;
-  margin: 0;
-}
-.location svg {
-  width: 18px;
-  height: 18px;
 }
 h1,
 h2,
@@ -152,7 +140,7 @@ p {
   color: var(--soft);
   margin: 8px 0 16px;
 }
-.hero p:not(.location) {
+.hero p {
   font-size: 18px;
   max-width: 26em;
 }
@@ -354,7 +342,7 @@ footer {
   .hero {
     grid-template-columns: 52% 48%;
   }
-  .hero p:not(.location) {
+  .hero p {
     font-size: 16px;
   }
 }
@@ -420,7 +408,7 @@ footer a {
   }
   #contact::after {
     content: "";
-    background: url(tana.svg) no-repeat center / contain;
+    background: url(illustration.svg) no-repeat center / contain;
     width: min(100%, 380px);
     aspect-ratio: 520 / 330;
     align-self: center;
