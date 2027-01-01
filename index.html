@@ -3,10 +3,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Tsiry Andriamahafaly — Développeur Full-Stack</title>
+    <title>Tsiry Andriamahafaly — Développement full-stack, data et IA</title>
     <meta
       name="description"
-      content="Portfolio de Tsiry Andriamahafaly, développeur full-stack à Antananarivo. Applications métier, plateformes SaaS, ERP et intégration d’intelligence artificielle."
+      content="Portfolio de Tsiry Andriamahafaly, développeur full-stack à Antananarivo. Projets SaaS, analyse de données et intelligence artificielle appliquée."
     />
     <meta name="theme-color" content="#101014" />
     <link rel="icon" href="mark.svg" />
@@ -51,10 +51,9 @@
       <section class="hero">
         <div>
           <small class="status">Disponible pour des missions</small>
-          <h1>Développeur<br /><em>Full-Stack.</em></h1>
+          <h1>Full-stack,<br /><em>Data &amp; IA.</em></h1>
           <p>
-            Je conçois des applications métier, des plateformes SaaS et des
-            solutions d’IA depuis Antananarivo, Madagascar.
+            Je suis Tsiry Andriamahafaly, développeur et cofondateur d’E-tantana. Depuis Antananarivo, je crée des applications métier et des assistants IA.
           </p>
           <div class="actions">
             <a class="pill primary" href="#experiences"
@@ -73,12 +72,13 @@
                 /></svg
               >GitHub <span class="arrow" aria-hidden="true">↑</span></a
             >
+            <a class="github" href="https://www.linkedin.com/in/tsiry-andriamahafaly/">LinkedIn <span class="arrow" aria-hidden="true">↑</span></a>
           </div>
         </div>
         <figure aria-label="Nœud de trèfle en trois dimensions">
           <canvas aria-hidden="true"></canvas>
           <figcaption>
-            <small>Fig. 01 &nbsp; / &nbsp; Trefoil</small
+            <small>Fig. 01 &nbsp; / &nbsp; Nœud de trèfle</small
             ><button id="play" aria-label="Suspendre l’animation"></button>
           </figcaption>
         </figure>
@@ -86,121 +86,126 @@
       <section id="experiences">
         <small>01 &nbsp; / &nbsp; Réalisations</small>
         <h2>Projets sélectionnés</h2>
+        <div class="filters" role="group" aria-label="Filtrer les projets" hidden>
+          <button data-filter="all" aria-pressed="true">Tous</button>
+          <button data-filter="fullstack" aria-pressed="false">Full-stack</button>
+          <button data-filter="data" aria-pressed="false">Data</button>
+          <button data-filter="ia" aria-pressed="false">IA</button>
+        </div>
         <div class="projects">
-          <details>
+          <details data-fields="ia data" open>
             <summary>
               <div class="cover"><b>E-tantana</b></div>
-              Intelligence artificielle appliquée
+              Quatre applications de l’IA à Madagascar
             </summary>
-            <p>
-              En tant que Product Manager technique senior chez E-tantana, j’ai
-              accompagné quatre projets à Madagascar.
-            </p>
+            <p>Mon rôle de responsable produit technique chez E-tantana m’a amené à travailler sur quatre usages de l’IA.</p>
             <ul>
-              <li>Un assistant juridique qui consulte les lois malgaches.</li>
-              <li>
-                Un outil qui analyse les performances et répartit les tickets.
-              </li>
-              <li>
-                Un système de modération des textes et des images avant
-                publication.
-              </li>
-              <li>
-                Une application web et mobile qui génère des leçons et des quiz.
-              </li>
+              <li>Recherche dans les lois malgaches pour un assistant juridique.</li>
+              <li>Analyse des performances et attribution des tickets.</li>
+              <li>Modération des textes et des images avant publication.</li>
+              <li>Création de leçons et de quiz pour les enseignants et les élèves sur le web et sur mobile.</li>
             </ul>
             <strong>Python · LangChain · RAG · ChromaDB · React</strong>
           </details>
-          <details>
+          <details data-fields="fullstack data" open>
             <summary>
               <div class="cover"><b>Adrware</b></div>
-              Plateformes SaaS et analyse SEO
+              Ventes et facturation pour le BTP
             </summary>
-            <p>
-              Consultant full-stack pour Adrware entre Madagascar et la France
-              depuis 2022.
-            </p>
-            <p>
-              Depuis novembre 2024, je développe les modules de vente et de
-              facturation d’une plateforme dédiée à la construction. Les clients
-              et maîtres d’œuvre y suivent leur budget.
-            </p>
-            <p>
-              De juillet 2022 à novembre 2024, j’ai intégré les maquettes d’un
-              outil d’analyse SEO et participé à sa migration vers React.
-            </p>
-            <strong
-              >React · Angular · Symfony · Node.js · Python · MySQL</strong
-            >
+            <p>Chez Adrware, j’ai travaillé sur une plateforme qui permet au client et au maître d’œuvre de suivre ensemble le budget d’un chantier.</p>
+            <p>De novembre 2024 à février 2026, j’ai développé les modules de vente et de facturation ainsi que l’espace de suivi budgétaire de cette application SaaS.</p>
+            <strong>React · Angular · Symfony · Node.js · MySQL</strong>
           </details>
-          <details>
+          <details data-fields="fullstack">
             <summary>
-              <div class="cover"><b>E-technologie-gab</b></div>
-              ERP pour les PME
+              <div class="cover"><b>e.Technologie Gabon</b></div>
+              Un ERP pour les petites entreprises
             </summary>
-            <p>
-              De janvier à juin 2022, j’ai conçu et développé au Gabon un ERP
-              sur mesure qui réunit la gestion des stocks, les ventes et la
-              caisse dans une même application.
-            </p>
-            <strong
-              >Java · Spring · PHP · Laravel · CodeIgniter 4 · MariaDB</strong
-            >
+            <p>J’ai conçu et développé une application qui regroupe les ventes, la caisse et le suivi des stocks. Les commerçants peuvent y enregistrer les transactions et consulter les quantités disponibles.</p>
+            <strong>Java · Spring · PHP · Laravel · CodeIgniter 4 · MariaDB</strong>
           </details>
-          <details>
+          <details data-fields="fullstack data">
             <summary>
               <div class="cover"><b>BICI</b></div>
-              Commerce en ligne et gestion de stocks
+              Du commerce en ligne à la gestion de stocks
             </summary>
-            <p>
-              De 2019 à 2022, j’ai contribué au site marchand ketrika.com et à
-              l’intégration d’un nouveau système pour SPAT Tamatave.
-            </p>
-            <p>
-              J’ai aussi travaillé sur la facturation et les stocks de
-              médicaments pour AMADIA, puis sur les commandes et les stocks de
-              Pho Restaurant.
-            </p>
-            <strong
-              >Java · PHP · Laravel · Symfony · Oracle · PostgreSQL</strong
-            >
+            <p>Chez BICI, j’ai contribué au site marchand ketrika.com et à l’intégration d’un nouveau système pour SPAT à Tamatave.</p>
+            <p>Pour AMADIA, j’ai travaillé sur la facturation et le stock de médicaments. Pour Pho Restaurant, j’ai participé au développement du suivi des commandes et des stocks.</p>
+            <strong>Java · PHP · Laravel · Symfony · Oracle · PostgreSQL</strong>
           </details>
-          <details>
+          <details data-fields="fullstack data">
             <summary>
               <div class="cover"><b>Gestion locative</b></div>
-              Suivi de plus de 400 bâtiments au Mali
+              Plus de 400 bâtiments suivis au Mali
             </summary>
-            <p>
-              En freelance en 2018, j’ai développé une application pour suivre
-              les contrats de location, les loyers et les paiements. Elle gère
-              aussi les factures d’eau et envoie des rappels par SMS.
-            </p>
+            <p>J’ai développé une application qui rassemble les contrats de location, les loyers et les paiements de plus de 400 bâtiments. Elle suit également les factures d’eau et envoie des rappels par SMS.</p>
             <strong>PHP · Laravel · MariaDB · Bootstrap</strong>
+          </details>
+          <details data-fields="fullstack data">
+            <summary>
+              <div class="cover"><b>Analyse SEO</b></div>
+              Migration d’un outil d’analyse vers React
+            </summary>
+            <p>De juillet 2022 à novembre 2024, j’ai développé chez Adrware les interfaces d’un outil d’analyse du référencement naturel. J’ai traduit les maquettes en composants fonctionnels et participé à la migration vers React.</p>
+            <strong>React · JavaScript · Python</strong>
           </details>
         </div>
       </section>
       <section id="competences">
         <small>02 &nbsp; / &nbsp; Compétences</small>
         <h2>Expertise technique</h2>
-        <dl id="expertise">
-          <dt>Interfaces web</dt>
-          <dd>React, Angular, JavaScript, TypeScript, HTML, CSS, Bootstrap</dd>
-          <dt>Services et API</dt>
-          <dd>Node.js, Python, Java, Spring Boot, PHP, Laravel, Symfony</dd>
-          <dt>Données</dt>
-          <dd>PostgreSQL, MySQL, MariaDB, MongoDB, Oracle, PL/SQL</dd>
-          <dt>Intelligence artificielle</dt>
-          <dd>
-            LLM, RAG, LangChain, ChromaDB, Ollama, Hugging Face, scikit-learn
-          </dd>
-          <dt>Architecture et livraison</dt>
-          <dd>
-            Microservices, API REST, DDD, Git, Docker, CI/CD, n8n, Scrum, Kanban
-          </dd>
-        </dl>
+        <div id="expertise">
+          <article>
+            <div class="diagram" data-art="layers" aria-hidden="true"></div>
+            <h3>Full-stack</h3>
+            <p>Je conçois les interfaces, les API et les règles métier qui relient une vente à sa facture et au stock disponible.</p>
+            <strong>React · Angular · TypeScript · Node.js · Express · Java · Spring Boot · PHP · Symfony · Laravel</strong>
+          </article>
+          <article>
+            <div class="diagram" data-art="wave" aria-hidden="true"></div>
+            <h3>Data</h3>
+            <p>Je structure les données, j’optimise les requêtes et je développe des outils pour analyser les performances et suivre les budgets.</p>
+            <strong>Python · SQL · PL/SQL · PostgreSQL · MySQL · MariaDB · MongoDB · Oracle</strong>
+          </article>
+          <article>
+            <div class="diagram" data-art="network" aria-hidden="true"></div>
+            <h3>Intelligence artificielle</h3>
+            <p>Je relie des modèles de langage à des sources documentaires pour répondre à des questions précises, notamment sur le droit malgache.</p>
+            <strong>Python · LangChain · RAG · ChromaDB · Ollama · Hugging Face · scikit-learn</strong>
+          </article>
+        </div>
+        <p class="methods">Architecture et livraison &nbsp; / &nbsp; API REST · Microservices · DDD · Git · Docker · CI/CD · n8n · Scrum · Kanban</p>
       </section>
       <section id="parcours">
         <small>03 &nbsp; / &nbsp; Parcours</small>
+        <h2>Expériences professionnelles</h2>
+        <ol class="timeline">
+          <li>
+            <time datetime="2023-11">Nov. 2023 – aujourd’hui</time>
+            <div><h3>E-tantana</h3><strong>Cofondateur · Product Manager technique senior</strong>
+            <p>À Antananarivo, j’accompagne les équipes dans la conception de produits qui intègrent l’IA, du droit à l’éducation.</p></div>
+          </li>
+          <li>
+            <time datetime="2022-07">Juil. 2022 – févr. 2026</time>
+            <div><h3>Adrware Consulting</h3><strong>Développeur full-stack JavaScript · Freelance</strong>
+            <p>Entre Madagascar et la France, j’ai travaillé sur un outil d’analyse SEO, puis sur une plateforme SaaS pour la construction.</p></div>
+          </li>
+          <li>
+            <time datetime="2022-02">Févr. – juin 2022</time>
+            <div><h3>e.Technologie Gabon</h3><strong>Développeur indépendant</strong>
+            <p>Conception et développement d’un ERP sur mesure pour les PME au Gabon.</p></div>
+          </li>
+          <li>
+            <time datetime="2019-06">Juin 2019 – déc. 2021</time>
+            <div><h3>BICI</h3><strong>Développeur d’applications web et Java</strong>
+            <p>À Antananarivo, j’ai commencé par un stage de juin à septembre 2019. J’ai ensuite travaillé à temps plein sur des applications de commerce et de gestion.</p></div>
+          </li>
+          <li>
+            <time datetime="2018">2018</time>
+            <div><h3>Gestion immobilière au Mali</h3><strong>Développeur full-stack · Freelance</strong>
+            <p>Développement d’une application de suivi locatif pour des propriétaires au Mali.</p></div>
+          </li>
+        </ol>
         <h2>Formation et transmission</h2>
         <dl>
           <dt>2021</dt>
@@ -228,6 +233,7 @@
             >tsiryandriamahafaly@gmail.com
             <span class="arrow" aria-hidden="true">↑</span></a
           ><a href="tel:+261340906559">+261 34 09 065 59</a>
+          <a href="https://www.linkedin.com/in/tsiry-andriamahafaly/">LinkedIn ↗</a>
         </div>
       </section>
     </main>

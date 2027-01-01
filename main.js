@@ -26,7 +26,7 @@ document.querySelectorAll(".cover").forEach((cover, index) => {
       '" y="-140" width="' +
       radius * 2 +
       '" height="280" rx="' +
-      [140, 8, 55, 110, 24][index] +
+      [140, 8, 55, 110, 24, 84][index] +
       '" transform="rotate(' +
       angle +
       ')"/>';
@@ -123,3 +123,67 @@ new IntersectionObserver(([entry]) => {
   visible = entry.isIntersecting;
   refresh();
 }).observe(canvas);
+
+// Chaque filtre conserve les fiches que le visiteur a ouvertes.
+const filters = document.querySelector(".filters");
+const projects = document.querySelectorAll(".projects details");
+filters.hidden = false;
+filters.addEventListener("click", (event) => {
+  const selected = event.target.closest("button");
+  if (!selected) return;
+  const field = selected.dataset.filter;
+  for (const button of filters.children) {
+    button.setAttribute("aria-pressed", button === selected);
+  }
+  for (const project of projects) {
+    project.hidden = field !== "all" && !project.dataset.fields.split(" ").includes(field);
+  }
+});
+
+// Trois dessins en coordonnées locales, indépendants de l’animation du bandeau.
+function drawSkill(container) {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("viewBox", "-175 -100 350 200");
+  const line = (points, opacity, closed = false) => {
+    const path = document.createElementNS(svg.namespaceURI, "path");
+    const pairs = points.map(([x,y]) => x.toFixed(1) + "," + y.toFixed(1));
+    path.setAttribute("d", "M" + pairs.join(" ") + (closed ? "Z" : ""));
+    path.setAttribute("opacity", opacity);
+    svg.append(path);
+  };
+  const series = (count, fn) => Array.from({length:count}, (_, i) => fn(i / (count - 1)));
+  switch (container.dataset.art) {
+    case "layers":
+      for (const level of [-45, 0, 45]) {
+        for (let i = 0; i < 11; i++) {
+          const half = 106 - i * 1.6;
+          const y = level + i * 1.8 - 9;
+          line([[0,y-38],[half,y],[0,y+38],[-half,y]], 1 - i / 16, true);
+        }
+      }
+      break;
+    case "wave": {
+      const point = (u,v) => [
+        218 * (u - .5) + 54 * (v - .5),
+        85 * (v - .5) + 40 * sin(2 * PI * (u + .4 * v)) * cos(PI * (v - .2))
+      ];
+      for (let i = 0; i <= 40; i++) {
+        line(series(80, u => point(u, i / 40)), .85);
+        line(series(45, v => point(i / 40, v)), .5);
+      }
+      break;
+    }
+    case "network":
+      for (let i = 0; i < 48; i++) {
+        const a = i * PI / 48;
+        line(series(100, t => {
+          const x = 87 * cos(2 * PI * t);
+          const y = (30 + 13 * sin(a * 6)) * sin(2 * PI * t);
+          return [x * cos(a) - y * sin(a), x * sin(a) + y * cos(a)];
+        }), .75, true);
+      }
+      break;
+  }
+  container.append(svg);
+}
+document.querySelectorAll(".diagram").forEach(drawSkill);
